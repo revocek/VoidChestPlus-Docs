@@ -1,17 +1,22 @@
 # Commands
 
-Main command: `/voidchest` — alias: `/vc`
+Main command: `/voidchest`<br>
+Alias: `/vc`
 
-| Subcommand | Permission | Description |
-| --- | --- | --- |
-| *(none)* | — | Show usage |
-| `top [page]` | — | Top earners leaderboard |
-| `give <player> <type> [amount]` | `voidchestplus.admin` | Give VoidChest items |
-| `admin <player>` | `voidchestplus.admin` | Manage a player's chests (GUI) |
-| `info` | `voidchestplus.admin` | Inspect looked-at chest |
-| `event <multi> <minutes>` | `voidchestplus.admin` | Start Happy Hour |
-| `event stop` | `voidchestplus.admin` | Stop Happy Hour |
-| `reload` | `voidchestplus.admin` | Reload config |
-| `list` | `voidchestplus.admin` | List chest types |
+| Command | Permission | Who can run it | Description |
+| --- | --- | --- | --- |
+| `/vc` | — | Console/player | Show command help |
+| `/vc top [page]` | — | Console/player | Show the earnings leaderboard |
+| `/vc list` | `voidchestplus.admin` | Console/player | List type IDs and sell rates |
+| `/vc give <player> <type> [amount]` | `voidchestplus.admin` | Console/player | Give 1–64 chests to an online player |
+| `/vc admin <player>` | `voidchestplus.admin` | Player | Open the chest-management GUI |
+| `/vc info` | `voidchestplus.admin` | Player | Inspect a looked-at VoidChest within five blocks |
+| `/vc event <multiplier> <minutes>` | `voidchestplus.admin` | Console/player | Start Happy Hour |
+| `/vc event stop` | `voidchestplus.admin` | Console/player | Stop Happy Hour |
+| `/vc reload` | `voidchestplus.admin` | Console/player | Reload supported configuration |
+| `/vc migrate [folder]` | `voidchestplus.admin` | Console/player | Dry-run an old VoidChest import |
+| `/vc migrate confirm [folder] [flags]` | `voidchestplus.admin` | Console/player | Execute the import |
 
-Most player gameplay is **GUI-driven** after placing a chest — not chat commands.
+Migration flags: `--payout`, `--discard-bank`, `--nearest`. Read [Migrate from VoidChest](../admin/migration.md) before confirming.
+
+Most player actions happen in the chest GUI rather than through commands.

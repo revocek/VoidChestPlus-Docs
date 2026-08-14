@@ -1,31 +1,35 @@
 # Filter, fuel & purge
 
-## Item filter
+## Personal item filter
 
-When `settings.player-filter-enabled` is true, the GUI shows a hopper to manage your personal filter:
+Open the hopper button in the chest menu. The filter has three modes:
 
-| Mode | Effect |
+| Mode | Result |
 | --- | --- |
-| Disabled | No player filter |
-| Whitelist | Only listed materials are sold |
-| Blacklist | Listed materials are never sold |
+| Disabled | Your personal filter does nothing. |
+| Whitelist | Only listed materials are processed. |
+| Blacklist | Listed materials are ignored. |
 
-You can store up to **8** materials in the filter GUI.
+Use the item row to add or remove materials. The default menu has eight material slots, but the server owner can change the layout.
 
-Chest types can also define a default type-level filter in config (`chests.<id>.filter`).
+The chest type can also have an admin-defined filter. An item must pass both the type filter and your personal filter.
 
-## Fuel (optional)
+## Fuel
 
-Disabled by default (`fuel.enabled: false`).
+Fuel is disabled by default. When your server enables it:
 
-When enabled:
+1. Pick up the configured fuel material on your cursor.
+2. Click the fuel button in the chest GUI.
+3. The menu shows the added fuel and current capacity.
 
-- Chests need fuel to sell
-- Click the fuel button while holding the fuel item (default: `COAL`) to refuel
-- `voidchestplus.fuel.bypass` (or the configured bypass permission) skips consumption
+Fuel is consumed only when a sale succeeds. When the chest is empty or has no sellable items, it does not waste fuel. With no fuel remaining, sellable items stay in place until the chest is refilled.
 
-## Purge (optional)
+## Purge
 
-Disabled by default (`purge.enabled: false`).
+Purge permanently deletes unsellable items. It is available only when the server owner enables it globally, and then it still has to be turned on for each chest from the storage menu.
 
-When enabled, items with **no sell price** can be deleted instead of cluttering storage. Players can usually toggle purge per chest in the GUI when the feature is on. Optional owner notifications: `purge.notify-owner`.
+{% hint style="danger" %}
+Use a blacklist when you want the chest to ignore an item. Use purge only when you really want items with no sell price deleted.
+{% endhint %}
+
+Purge may continue to remove genuinely unsellable items even when the chest has run out of fuel. Items that have a real sell price are protected and left untouched.

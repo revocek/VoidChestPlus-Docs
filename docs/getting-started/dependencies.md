@@ -1,33 +1,36 @@
-# Dependencies
+# Requirements & compatibility
 
 ## Required
 
-| Plugin | Why |
+| Requirement | Notes |
 | --- | --- |
-| **Vault** | All sell payouts and default currency payments |
+| **Paper 1.20+** or **Folia** | The plugin declares Paper API 1.20 compatibility and is Folia-aware. |
+| **Java 21** | The plugin is compiled for Java 21. |
+| **Vault** | Used for every sell payout. |
+| **A Vault economy** | For example EssentialsX Economy, CMI or XConomy. Vault alone does not create a balance. |
 
-## Soft depends (optional)
-
-| Plugin | Role |
-| --- | --- |
-| EconomyShopGUI / EconomyShopGUI-Premium | Sell prices |
-| ShopGUIPlus | Sell prices |
-| PlaceholderAPI | Placeholders in messages, lore, holograms |
-| FancyHolograms / DecentHolograms | Chest holograms |
-| ItemsAdder / Oraxen / Nexo | Custom chest item models |
-| WildStacker / UltimateStacker / RoseStacker | Correct stacked drop amounts |
-| PlayerPoints, CoinsEngine, EcoBits, ExcellentEconomy, TheNewEconomy, Essentials, CMI, XConomy | Extra currencies for boost/upgrade costs |
-
-{% hint style="warning" %}
-Stacker plugins must be listed as soft-depends so they enable before VoidChest+ hooks them. Without that ordering, ground stacks can sell as vanilla amounts.
+{% hint style="danger" %}
+If Vault has no economy provider, VoidChest+ retries the connection and then disables itself. Install and configure a Vault-compatible economy plugin before troubleshooting anything else.
 {% endhint %}
 
-## Shop provider
+## Optional integrations
 
-`shop-provider` in config:
+You only need the integrations that match your server.
 
-| Value | Behavior |
+| Purpose | Supported plugins |
 | --- | --- |
-| `auto` | Detect EconomyShopGUI → ShopGUIPlus → internal |
-| `EconomyShopGUI` / `ShopGUIPlus` | Force that provider |
-| `internal` | Always use `prices.yml` |
+| Sell prices | EconomyShopGUI, EconomyShopGUI-Premium, ShopGUIPlus |
+| Holograms | FancyHolograms, DecentHolograms |
+| Custom chest items | Oraxen, Nexo, ItemsAdder |
+| Stacked dropped items | RoseStacker, WildStacker, UltimateStacker |
+| Placeholders | PlaceholderAPI |
+| Boost/upgrade currencies | PlayerPoints, ExcellentEconomy, CoinsEngine, EcoBits, TheNewEconomy |
+
+Without a supported shop plugin, VoidChest+ uses its built-in `prices.yml` file. Holograms and all other integrations are optional.
+
+## Integration rules worth knowing
+
+- EconomyShopGUI is preferred over ShopGUIPlus when `shop-provider: "auto"` is used.
+- FancyHolograms is preferred over DecentHolograms when `holograms.provider: "auto"` is used.
+- Custom chest items try Oraxen, then Nexo, then ItemsAdder, and finally the configured vanilla material.
+- Stacker integrations are important when farms create item entities larger than vanilla stacks. Keep lore-based stack detection disabled unless you know you need it.

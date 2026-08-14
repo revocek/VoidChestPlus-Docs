@@ -1,17 +1,32 @@
 # Happy Hour
 
-Global sell multiplier event for every VoidChest.
+Happy Hour temporarily multiplies every VoidChest sale on the server.
+
+## Start an event
 
 ```text
 /vc event <multiplier> <minutes>
+```
+
+Example: double earnings for one hour:
+
+```text
+/vc event 2 60
+```
+
+Limits:
+
+- multiplier: greater than `0`, maximum `100`
+- duration: `1`–`10080` minutes (seven days)
+
+## Stop the event
+
+```text
 /vc event stop
 ```
 
-| Argument | Limits |
-| --- | --- |
-| `multiplier` | Max **100** |
-| `minutes` | Max **10080** (7 days) |
+The start and stop are announced server-wide. Happy Hour stacks with the chest's sell rate, the owner's permission multiplier and their personal boost.
 
-Requires `voidchestplus.admin`. Players are notified via configured broadcast messages.
-
-While active, the multiplier stacks with chest sell %, permission multipliers, and personal boosts.
+{% hint style="warning" %}
+Happy Hour is held in memory. A server restart ends the event.
+{% endhint %}

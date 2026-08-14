@@ -1,24 +1,55 @@
 # Installation
 
-1. Install a **Paper** (or Folia) server, API **1.20+**.
-2. Install **Vault** and an economy plugin that hooks into Vault (required).
-3. Optionally install a shop plugin (EconomyShopGUI / ShopGUIPlus) for live prices. Without one, VoidChest+ falls back to `prices.yml`.
-4. Drop `VoidChestPlus-*.jar` into `plugins/`.
-5. Restart (or start) the server.
-6. Edit `plugins/VoidChestPlus/config.yml`, then run `/vc reload`.
+## Before you begin
 
-{% hint style="success" %}
-First run generates the plugin folder, default config, language files, and (when needed) `prices.yml`.
+Make sure the server runs **Java 21**, Paper 1.20+ or Folia, and already has:
+
+1. Vault
+2. A Vault-compatible economy plugin, such as EssentialsX Economy, CMI or XConomy
+
+## Install VoidChest+
+
+1. Stop the server.
+2. Put `VoidChestPlus-*.jar` in the server's `plugins/` folder.
+3. Optionally install a supported shop, hologram, stacker or custom-item plugin.
+4. Start the server.
+5. Confirm that the console contains `VoidChest+ ... has been enabled!`.
+6. Continue with [First setup](first-setup.md).
+
+On first start, the plugin creates:
+
+```text
+plugins/VoidChestPlus/
+├── config.yml
+├── prices.yml
+├── lang/
+└── voidchests.yml
+```
+
+`voidchests.yml` is used by the default YAML storage. SQLite and MySQL use different data files or connections.
+
+{% hint style="warning" %}
+Do not use Bukkit's `/reload`. Use `/vc reload` for supported configuration changes, or restart the server when replacing the plugin JAR or changing the database type.
 {% endhint %}
 
-## Update
+## Update the plugin
 
-Replace the jar and run `/vc reload` when only config/lang changed. For major updates, always check the changelog and restart if the update says so.
+1. Back up `plugins/VoidChestPlus/`.
+2. Stop the server.
+3. Replace the old VoidChest+ JAR.
+4. Start the server and check the console.
 
-## Languages
+New non-chest config keys are added automatically without replacing your existing values. The plugin deliberately does not recreate deleted or customized entries below `chests:`.
 
-Set `settings.language` in `config.yml` to a bundled code:
+## Change language
 
-`en`, `cs`, `de`, `es`, `fr`, `it`, `pl`, `pt-br`, `ru`, `zh-cn`
+Set `settings.language` in `config.yml`:
 
-Or add your own `lang/messages_<code>.yml`.
+```yaml
+settings:
+  language: en
+```
+
+Bundled codes: `en`, `cs`, `de`, `es`, `fr`, `it`, `pl`, `pt-br`, `ru`, `zh-cn`.
+
+You can also create `lang/messages_<code>.yml` and use your own code. Run `/vc reload` after changing language files.

@@ -1,28 +1,40 @@
-# Boost & upgrades
+# Boosts & upgrades
 
-## Boost
+Both systems are optional and may look different on each server.
 
-If `boost.enabled` is true, the chest GUI shows a boost button (default: Nether Star).
+## Personal boost
 
-- One configured multiplier (default **2×**)
-- Each purchase adds more **duration** (time stacks)
-- Cost and currency are set in `config.yml` (`boost.cost`, `boost.currency`)
+When enabled, the main chest menu contains a boost button.
 
-Supported payment currencies for boost/upgrade include: `vault`, `playerpoints`, `excellenteconomy[:id]`, `coinsengine[:id]`, `ecobits[:id]`, `theneweconomy[:id]` / `tne`.
+- The server defines one multiplier, duration and price.
+- Each purchase adds more time to that chest's boost.
+- Buying it repeatedly extends duration; it does not multiply the multiplier again.
+- Boost time and multiplier are stored per placed chest.
 
-Sell payouts themselves always use **Vault**.
+Example: a 2× boost that lasts one hour per purchase lasts three hours after three purchases, still at 2×.
 
-## Upgrades
+## Chest upgrade
 
-Chest types can chain with `upgrade-to`, `upgrade-cost`, and `upgrade-currency`.
+An upgrade changes a placed chest to the next configured type without requiring the player to replace it.
 
-Default path:
+The upgrade keeps:
+
+- owner and location;
+- lifetime earnings and item counters;
+- active boost and remaining time;
+- fuel;
+- personal filter and toggles;
+- earnings history.
+
+The new type supplies the new sell rate, range, display and type-level filter.
+
+The default upgrade path is:
 
 | From | To | Default cost |
 | --- | --- | --- |
-| basic (50%) | advanced | 5000 vault |
-| advanced (75%) | ultimate | 10000 vault |
-| ultimate (100%) | vip | 25000 vault |
-| vip (150%) | — | max tier |
+| basic (50%) | advanced (75%) | 5,000 Vault |
+| advanced (75%) | ultimate (100%) | 10,000 Vault |
+| ultimate (100%) | vip (150%) | 25,000 Vault |
+| vip | — | maximum tier |
 
-Upgrade keeps chest stats (earnings, boost, filter settings, etc.). The upgrade button only shows when the current type has `upgrade-to` set.
+The server may charge Vault money or a supported alternate purchase currency. Sell payouts themselves always go through Vault.

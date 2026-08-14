@@ -1,23 +1,43 @@
-# Admin commands & GUI
+# Admin tools
 
-Requires `voidchestplus.admin` (default: op).
+All commands on this page require `voidchestplus.admin` unless stated otherwise.
 
-## Commands
+## Give and inspect chests
 
-| Command | Description |
-| --- | --- |
-| `/vc give <player> <type> [amount]` | Give chest items (amount 1–64) |
-| `/vc admin <player>` | Open admin GUI for that player's chests (players only) |
-| `/vc info` | Info for the VoidChest you are looking at |
-| `/vc list` | List type IDs and sell percentages |
-| `/vc reload` | Reload configuration |
-| `/vc event …` | See [Happy Hour](happy-hour.md) |
+```text
+/vc list
+/vc give <player> <type> [amount]
+/vc info
+```
 
-## Admin GUI
+- `/vc list` shows every current type ID and sell rate.
+- `/vc give` requires an online player. Amount is limited to 1–64; excess items drop safely if the inventory is full.
+- `/vc info` shows owner, type, lifetime earnings and sold items for the VoidChest within five blocks you are looking at. Only players can use it.
 
-`/vc admin <player>` lists that player's chests:
+## Manage a player's chests
 
-- **Left-click** — teleport to the chest
-- **Right-click** — delete the chest and return the item to the owner
+```text
+/vc admin <player>
+```
 
-Admins can also open and break other players' chests in-world.
+The paginated GUI supports online players and known offline players:
+
+- **Left-click** a listing to teleport to the chest.
+- **Right-click** to remove it. If the owner is online, the item is returned to them; otherwise it drops at the old chest location.
+
+Admins can also open and remove other players' VoidChests in the world and do not have a placement limit.
+
+## Reload configuration
+
+```text
+/vc reload
+```
+
+This reloads configuration, language, price provider, hologram provider, hooks, GUI cache, autosave timing and the sell interval.
+
+It does not switch the active database connection. Restart after changing `database.type` or replacing the JAR.
+
+## Other tools
+
+- `/vc event …` controls [Happy Hour](happy-hour.md).
+- `/vc migrate …` imports data from the GeorgeV22 VoidChest plugin; use the dedicated [migration guide](migration.md).

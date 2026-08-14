@@ -1,18 +1,17 @@
 # Leaderboard
 
-## Command
-
 ```text
 /vc top [page]
 ```
 
-- No special permission
-- Shows top earners (10 per page) and your own rank
+The leaderboard shows ten entries per page, up to the top 100 recorded earners. Players also see their own rank when one is available.
+
+No special permission is required.
 
 ## Offline earnings
 
-If `settings.offline-earnings-report` is true, you get a summary of money earned while you were offline when you join.
+When `settings.offline-earnings-report` is enabled, a player receives a summary after joining if their chests earned money while they were offline.
 
-## Placeholders
+## Use the rankings elsewhere
 
-See [Placeholders](../reference/placeholders.md) for `%voidchestplus_rank%` and top-N placeholders.
+With PlaceholderAPI, scoreboards and menus can use the player's rank and top-1 through top-100 values. See [Placeholders](../reference/placeholders.md).

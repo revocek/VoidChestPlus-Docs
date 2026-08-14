@@ -1,58 +1,61 @@
-# How to use
+# Using a VoidChest
 
 ## Get a chest
 
-An admin gives you a VoidChest item:
+An admin gives you one with:
 
 ```text
 /vc give <player> <type> [amount]
 ```
 
-Default types: `basic`, `advanced`, `ultimate`, `vip`.
-
-Permission needed to place and use: `voidchestplus.use` (default: everyone).
+The default types are `basic`, `advanced`, `ultimate` and `vip`. Servers can rename or replace them.
 
 ## Place it
 
-1. Put the VoidChest item in your hotbar.
+1. Hold the VoidChest item.
 2. Place it like a normal chest.
-3. You may see a short particle border (chunk visualization).
+3. Keep it away from adjacent chests; VoidChests cannot form double chests.
+4. A particle outline can show its chunk range.
 
-{% hint style="info" %}
-VoidChests cannot sit next to another chest (no double-chest merging). Placement can also be blocked in worlds listed under `settings.disabled-worlds`.
-{% endhint %}
+Placement requires `voidchestplus.use`. The server may also limit how many chests you can own or block placement in selected worlds.
 
-## Open the GUI
+## Feed items into it
 
-Right-click your VoidChest. Only the **owner** or an admin can open it.
+A VoidChest handles two sources:
 
-Typical GUI actions:
+- items stored in its physical inventory;
+- dropped item entities in every loaded chunk covered by its range.
 
-- View earnings, trend, boost, and fuel status
-- Buy boost
-- Upgrade to the next chest type
-- Toggle hologram
-- Manage item filter
-- Toggle purge (if enabled)
-- Refuel (if fuel is enabled)
-- Pick up the chest (barrier / pickup button)
+Hoppers can insert items. Hoppers cannot extract from a VoidChest. Unloaded chunks are not force-loaded.
+
+## Open the menu
+
+Right-click the chest. Only its owner or an admin can open it.
+
+Depending on server settings, the menu can show:
+
+- storage and lifetime statistics;
+- boost purchase and chest upgrade;
+- personal item filter;
+- fuel status and refilling;
+- purge toggle;
+- hologram toggle;
+- pick-up button.
+
+The storage button opens the physical chest contents. This is where collected unsellable items can be recovered.
 
 ## How selling works
 
-On each sell cycle the chest:
-
-1. Sells sellable items in its inventory
-2. Sells dropped items in its **chunk range** (`1` = 1×1 chunk, `3` = 3×3, `5` = 5×5)
-3. Pays you through **Vault**
-
-**Price formula:**
+Every sell cycle, the chest checks its inventory and dropped items that pass both its type filter and your personal filter. Sellable items are removed and the payment goes straight to your Vault economy balance.
 
 ```text
-shop price × chest sell% × permission multiplier × boost × Happy Hour
+shop price × chest sell rate × permission multiplier × boost × Happy Hour
 ```
 
-Unsellable items can be pulled into the chest storage (if `collect-unsellable` is on) or purged (if purge is on).
+Items with no price are either left alone, moved into storage, or deleted by purge, depending on server and per-chest settings.
 
-## Limits
+## Pick up the chest
 
-Default max placed chests: `settings.max-chests-per-player` (default **3**). Override per player with `voidchestplus.limit.<n>`.
+Use the barrier/pick-up button in the menu or break the chest as its owner. The chest item is returned, but its placed-chest statistics do not travel inside the item.
+
+GUI pick-up is disabled in Creative mode to prevent duplication. Switch to Survival first.

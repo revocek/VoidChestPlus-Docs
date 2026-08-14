@@ -1,28 +1,39 @@
 # Table of contents
 
-* [Home](README.md)
+* [VoidChest+](README.md)
 
-## Getting started
+## Start here
 
+* [Requirements & compatibility](getting-started/dependencies.md)
 * [Installation](getting-started/installation.md)
-* [Dependencies](getting-started/dependencies.md)
+* [First setup](getting-started/first-setup.md)
 
-## Players
+## Configure the plugin
 
-* [How to use](players/how-to-use.md)
-* [Boost & upgrades](players/boost-and-upgrades.md)
+* [Configuration basics](admin/configuration.md)
+* [Economy & sell prices](admin/economy-and-prices.md)
+* [Chest types](admin/chest-types.md)
+* [Gameplay features](admin/features.md)
+* [Appearance & language](admin/appearance.md)
+* [Data storage](admin/storage.md)
+
+## Player guide
+
+* [Using a VoidChest](players/how-to-use.md)
+* [Boosts & upgrades](players/boost-and-upgrades.md)
 * [Filter, fuel & purge](players/filter-fuel-purge.md)
 * [Leaderboard](players/leaderboard.md)
 
-## Admin
+## Admin guides
 
-* [Configuration](admin/configuration.md)
-* [Chest types](admin/chest-types.md)
-* [Admin commands & GUI](admin/admin-tools.md)
+* [Admin tools](admin/admin-tools.md)
 * [Happy Hour](admin/happy-hour.md)
+* [Migrate from VoidChest](admin/migration.md)
+* [Troubleshooting](reference/troubleshooting.md)
 
 ## Reference
 
 * [Commands](reference/commands.md)
 * [Permissions](reference/permissions.md)
 * [Placeholders](reference/placeholders.md)
+* [Developer API](developers/api.md)
