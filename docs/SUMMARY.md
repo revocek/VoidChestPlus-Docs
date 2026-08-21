@@ -6,7 +6,7 @@
 
 * [Requirements & compatibility](getting-started/dependencies.md)
 * [Installation](getting-started/installation.md)
-* [First setup](getting-started/first-setup.md)
+* [5-minute quick start](getting-started/first-setup.md)
 
 ## Configure the plugin
 

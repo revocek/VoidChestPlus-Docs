@@ -1,8 +1,12 @@
+---
+description: Install VoidChest+ safely and confirm that it started correctly.
+---
+
 # Installation
 
 ## Before you begin
 
-Make sure the server runs **Java 21**, Paper 1.20+ or Folia, and already has:
+Before installing VoidChest+, confirm that the server runs Java 21 on Paper 1.20+ or Folia and already has:
 
 1. Vault
 2. A Vault-compatible economy plugin, such as EssentialsX Economy, CMI or XConomy
@@ -13,12 +17,12 @@ Make sure the server runs **Java 21**, Paper 1.20+ or Folia, and already has:
 2. Put `VoidChestPlus-*.jar` in the server's `plugins/` folder.
 3. Optionally install a supported shop, hologram, stacker or custom-item plugin.
 4. Start the server.
-5. Confirm that the console contains `VoidChest+ ... has been enabled!`.
-6. Continue with [First setup](first-setup.md).
+5. Look for VoidChest+ ... has been enabled! in the console.
+6. Continue with the 5-minute quick start.
 
 On first start, the plugin creates:
 
-```text
+```
 plugins/VoidChestPlus/
 ├── config.yml
 ├── prices.yml
